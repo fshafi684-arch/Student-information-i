@@ -1,14 +1,27 @@
-<input id="n" placeholder="Name"><input id="c" placeholder="Course"><input id="cr" type="number" step="0.5" placeholder="Credits"><input id="g" type="number" step="0.01" placeholder="GPA">
-<button onclick="add()">Add</button><ul id="list"></ul><p id="out"></p>
+<!DOCTYPE html>
+<title>Student Information</title>
+<style>
+  body{font-family:sans-serif;max-width:420px;margin:20px auto;padding:12px;background:#f4f6f9}
+  .card{background:#fff;padding:16px;border-radius:10px;box-shadow:0 4px 12px #0001}
+  input,button{padding:8px;margin:3px 0;border:1px solid #ccc;border-radius:6px}
+  input{width:calc(50% - 6px)}
+  button{background:#0f766e;color:#fff;border:none;cursor:pointer}
+</style>
+<div class="card">
+  <h2>Student Information</h2>
+  <input id="n" placeholder="Name"><input id="c" placeholder="Course">
+  <input id="cr" type="number" step="0.5" placeholder="Credits"><input id="g" type="number" step="0.01" placeholder="GPA">
+  <button onclick="add()">Add</button> <button onclick="s=[];list.innerHTML=out.textContent=''" style="background:#ccc;color:#000">Clear</button>
+  <ul id="list"></ul><b id="out"></b>
+</div>
 <script>
 let s=[];
 function add(){
-  let cr=+document.getElementById("cr").value||1, g=+document.getElementById("g").value;
-  s.push({c:c.value,cr,g});
-  let pts=s.reduce((a,b)=>a+b.g*b.cr,0), tot=s.reduce((a,b)=>a+b.cr,0), avg=pts/tot;
-  list.innerHTML=s.map(x=>`<li>${x.c} (${x.cr} cr): ${x.g}</li>`).join("");
+  let v=+g.value, w=+cr.value||1;
+  if(!c.value||v<0||v>4) return;
+  s.push({c:c.value,w,v});
+  let avg=s.reduce((a,b)=>a+b.v*b.w,0)/s.reduce((a,b)=>a+b.w,0);
+  list.innerHTML=s.map(x=>`<li>${x.c} (${x.w} cr): ${x.v}</li>`).join("");
   out.textContent=`${avg>=2?"Congrats":"Fail"} ${n.value}! CGPA: ${avg.toFixed(2)}`;
 }
 </script>
-
-
