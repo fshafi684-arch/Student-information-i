@@ -1,0 +1,11 @@
+<input id="n" placeholder="Name"><input id="c" placeholder="Course"><input id="g" type="number" step="0.01" placeholder="GPA">
+<button onclick="add()">Add</button><ul id="list"></ul><p id="out"></p>
+<script>
+let s=[];
+function add(){
+  s.push({c:c.value,g:+g.value}); let avg=s.reduce((a,b)=>a+b.g,0)/s.length;
+  list.innerHTML=s.map(x=>`<li>${x.c}: ${x.g}</li>`).join("");
+  out.textContent=`${avg>=2?"Congrats":"Fail"} ${n.value}! CGPA: ${avg.toFixed(2)}`;
+}
+</script>
+
